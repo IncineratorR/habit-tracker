@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker | Build Better Habits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="header-left">
+                <h1>✅ Habit Tracker</h1>
+                <p class="date-display" id="dateDisplay"></p>
+            </div>
+            <div class="header-right">
+                <div class="streak-badge" id="streakBadge">
+                    🔥 <span id="currentStreak">0</span> day streak
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Add Habit -->
+            <section class="add-section">
+                <form id="habitForm" class="habit-form">
+                    <input type="text" id="habitInput" placeholder="New habit (e.g., Exercise 30 min)" required>
+                    <select id="habitIcon">
+                        <option value="💪">💪 Fitness</option>
+                        <option value="📚">📚 Reading</option>
+                        <option value="🧘">🧘 Meditation</option>
+                        <option value="💧">💧 Hydration</option>
+                        <option value="🏃">🏃 Running</option>
+                        <option value="✍️">✍️ Writing</option>
+                        <option value="🎵">🎵 Music</option>
+                        <option value="💻">💻 Coding</option>
+                        <option value="🍎">🍎 Healthy Eating</option>
+                        <option value="😴">😴 Sleep Early</option>
+                        <option value="📱">📱 No Phone</option>
+                        <option value="⭐">⭐ Other</option>
+                    </select>
+                    <button type="submit" class="add-btn">+ Add</button>
+                </form>
+            </section>
+
+            <!-- Today's Progress -->
+            <section class="progress-section">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" viewBox="0 0 120 120">
+                        <circle class="progress-bg" cx="60" cy="60" r="52" />
+                        <circle class="progress-fill" id="progressFill" cx="60" cy="60" r="52" />
+                    </svg>
+                    <div class="progress-text">
+                        <div class="progress-percent" id="progressPercent">0%</div>
+                        <div class="progress-label">Today</div>
+                    </div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="completedToday">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="totalHabits">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="bestStreak">0</div>
+                        <div class="stat-label">Best Streak</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habits List -->
+            <section class="habits-section">
+                <h2>Today's Habits</h2>
+                <div id="habitsList" class="habits-list"></div>
+            </section>
+
+            <!-- Weekly View -->
+            <section class="weekly-section">
+                <h2>This Week</h2>
+                <div id="weeklyGrid" class="weekly-grid"></div>
+            </section>
+
+            <!-- Contribution Grid -->
+            <section class="heatmap-section">
+                <h2>Activity (Last 12 Weeks)</h2>
+                <div id="heatmap" class="heatmap"></div>
+                <div class="heatmap-legend">
+                    <span>Less</span>
+                    <div class="legend-box l0"></div>
+                    <div class="legend-box l1"></div>
+                    <div class="legend-box l2"></div>
+                    <div class="legend-box l3"></div>
+                    <div class="legend-box l4"></div>
+                    <span>More</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
